@@ -1,0 +1,181 @@
+/* NusaData — Indonesia in Numbers. Original design: deep teal ink on warm
+   paper, amber highlights. System fonts only; no webfonts, no network. */
+
+:root {
+  --ink: #12261f;
+  --ink-soft: #3d4a44;
+  --muted: #6b6558;
+  --paper: #f7f5ef;
+  --card: #fffdf7;
+  --line: #e3ddd0;
+  --teal: #0e6b5c;
+  --teal-dark: #0a4f44;
+  --amber: #d9930d;
+  --rust: #b3402e;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); }
+a:hover { color: var(--teal-dark); }
+
+/* ---------- header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(247, 245, 239, 0.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(4px);
+}
+.header-inner {
+  max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); }
+.brand-mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--teal); color: #fff; font-weight: 800; font-size: 17px;
+  transform: translateY(2px);
+}
+.brand-name { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+.brand-sub { font-size: 12px; color: var(--muted); }
+nav { margin-left: auto; display: flex; gap: 2px; flex-wrap: wrap; }
+nav a {
+  padding: 8px 12px; border-radius: 999px; text-decoration: none;
+  color: var(--ink-soft); font-size: 14px; font-weight: 600;
+}
+nav a:hover { background: #ece7d9; color: var(--ink); }
+nav a.active { background: var(--ink); color: #fff; }
+
+/* ---------- layout ---------- */
+main { max-width: 1080px; margin: 0 auto; padding: 28px 20px 40px; }
+h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.03em; margin: 10px 0 14px; }
+h2 { font-size: 21px; letter-spacing: -0.02em; margin: 0 0 14px; }
+.eyebrow {
+  margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--teal);
+}
+.lede { font-size: 18px; color: var(--ink-soft); max-width: 640px; margin: 0 0 8px; }
+.vintage { font-size: 13px; color: var(--muted); margin: 0 0 18px; }
+.page-head { margin-bottom: 26px; }
+.hero { padding: 18px 0 26px; border-bottom: 2px solid var(--ink); margin-bottom: 26px; }
+.hero-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+
+.btn {
+  display: inline-block; padding: 11px 18px; border-radius: 999px;
+  background: var(--teal); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 14px; border: 1px solid var(--teal); cursor: pointer;
+}
+.btn:hover { background: var(--teal-dark); color: #fff; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+.btn.small { padding: 8px 14px; font-size: 13px; }
+
+/* ---------- stat cards ---------- */
+.cards {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 18px 14px;
+}
+.card-label { margin: 0 0 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.card-value { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -0.03em; color: var(--teal-dark); }
+.card-sub { margin: 2px 0 0; font-size: 13px; color: var(--ink-soft); }
+.card-note { margin: 6px 0 0; font-size: 12px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; }
+
+/* ---------- panels ---------- */
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; margin-bottom: 26px;
+}
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.panel-head h2 { margin-bottom: 8px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.two-col .panel { margin-bottom: 0; }
+.chart-caption { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.source-line { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+.more { margin: 14px 0 0; font-weight: 700; font-size: 14px; }
+
+/* ---------- switcher / toolbar ---------- */
+.switcher { display: inline-flex; gap: 4px; background: #ece7d9; border-radius: 999px; padding: 4px; }
+.switcher button {
+  border: 0; background: transparent; padding: 7px 13px; border-radius: 999px;
+  font: inherit; font-size: 13px; font-weight: 700; color: var(--ink-soft); cursor: pointer;
+}
+.switcher button:hover { color: var(--ink); }
+.switcher button.on { background: var(--ink); color: #fff; }
+.toolbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.search-label { font-size: 13px; font-weight: 700; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
+.search-label input {
+  font: inherit; font-size: 14px; padding: 9px 12px; border: 1px solid var(--line);
+  border-radius: 999px; background: #fff; min-width: 220px; color: var(--ink);
+}
+.search-label input:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+/* ---------- tables ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+tbody tr:hover { background: #f3efe4; }
+td:first-child { font-weight: 700; }
+
+/* ---------- horizontal bars ---------- */
+.hbar-row { display: grid; grid-template-columns: 190px 1fr 64px; gap: 12px; align-items: center; margin: 10px 0; font-size: 14px; }
+.hbar-label { font-weight: 600; }
+.hbar-track { height: 18px; background: #ece7d9; border-radius: 999px; overflow: hidden; }
+.hbar-fill { height: 100%; border-radius: 999px; }
+.hbar-val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- releases / sources ---------- */
+.releases { list-style: none; margin: 0; padding: 0; }
+.releases li {
+  display: grid; grid-template-columns: 84px 1fr auto; gap: 12px; align-items: baseline;
+  padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px;
+}
+.releases li:last-child { border-bottom: 0; }
+.rel-date { font-weight: 800; color: var(--teal); font-size: 13px; }
+.rel-src { color: var(--muted); font-size: 12px; }
+.sources-list { list-style: none; margin: 0; padding: 0; }
+.sources-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.sources-list li:last-child { border-bottom: 0; }
+.sources-list p { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; }
+.notes-list { margin: 0; padding-left: 20px; font-size: 14px; color: var(--ink-soft); }
+.notes-list li { margin-bottom: 10px; }
+
+/* ---------- footer ---------- */
+.site-footer { border-top: 1px solid var(--line); background: var(--card); }
+.footer-inner { max-width: 1080px; margin: 0 auto; padding: 22px 20px; font-size: 13px; color: var(--muted); }
+.footer-inner p { margin: 4px 0; }
+.footer-inner strong { color: var(--ink); }
+
+/* ---------- phone ---------- */
+@media (max-width: 760px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .two-col .panel { margin-bottom: 20px; }
+  .header-inner { gap: 10px; }
+  nav { margin-left: 0; }
+  nav a { padding: 7px 9px; font-size: 13px; }
+  .card-value { font-size: 27px; }
+  .hbar-row { grid-template-columns: 120px 1fr 56px; font-size: 13px; }
+  .releases li { grid-template-columns: 70px 1fr; }
+  .rel-src { display: none; }
+  .search-label input { min-width: 0; flex: 1; }
+}
+@media (max-width: 430px) {
+  .cards { grid-template-columns: 1fr; }
+  main { padding: 20px 14px 32px; }
+  .panel { padding: 16px; }
+}
